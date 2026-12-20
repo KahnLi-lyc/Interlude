@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade local and CI formatting to SwiftFormat 0.64.8 with verified release checksums, retaining the existing control flow, actor isolation, and SwiftUI behavior.
+
 ### Added
 
 - The Example app now integrates LookinServer 1.2.8 for Debug view inspection and Lookin MCP workflows.

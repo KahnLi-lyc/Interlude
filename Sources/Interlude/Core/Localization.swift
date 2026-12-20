@@ -2,6 +2,7 @@ import Foundation
 
 /// 内置文案读取：优先 `Configuration.strings` 覆盖，其次库资源包，最后英文兜底。
 enum Localization {
+
     // MARK: - Types
 
     enum Key: String, CaseIterable {

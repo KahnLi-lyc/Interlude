@@ -4,6 +4,7 @@ public extension Interlude {
     /// Content model of a toast. Build one and pass it to ``Interlude/toast(_:on:)``, or use the
     /// convenience overloads that take a message directly.
     struct Toast: Identifiable, Equatable {
+
         // MARK: - Types
 
         /// How a toast appears and disappears.
@@ -115,6 +116,7 @@ public extension Interlude {
 
         /// Handle for one toast. `dismiss()` may be called from any thread.
         public final class Handle: Sendable {
+
             // MARK: - Public Properties
 
             public let identifier: UUID

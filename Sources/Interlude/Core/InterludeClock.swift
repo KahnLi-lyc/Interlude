@@ -14,6 +14,7 @@ protocol InterludeClock: AnyObject {
 /// 基于 `ProcessInfo.systemUptime` 与 `Task.sleep` 的系统时钟。
 @MainActor
 final class SystemClock: InterludeClock {
+
     // MARK: - Public Properties
 
     var now: TimeInterval {

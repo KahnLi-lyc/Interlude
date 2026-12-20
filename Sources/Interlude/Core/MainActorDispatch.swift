@@ -5,6 +5,7 @@ import Foundation
 /// Token / Handle 的 `nonisolated` 入口都经此切回 MainActor：主线程上同步执行，
 /// 保证 `deinit` 或同步回调中调用能立即生效；其它线程异步派发，避免死锁。
 enum MainActorDispatch {
+
     // MARK: - Public Methods
 
     /// 主线程立即执行，非主线程异步切回主线程执行。

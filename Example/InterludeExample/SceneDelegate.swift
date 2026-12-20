@@ -2,6 +2,7 @@ import Interlude
 import UIKit
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
     // MARK: - Public Properties
 
     var window: UIWindow?

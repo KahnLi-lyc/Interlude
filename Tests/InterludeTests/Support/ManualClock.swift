@@ -4,6 +4,7 @@ import Foundation
 /// 手动推进的虚拟时钟：`sleep` 登记唤醒时刻，`advance` 按序唤醒到期任务。
 @MainActor
 final class ManualClock: InterludeClock {
+
     // MARK: - Types
 
     private struct Sleeper {

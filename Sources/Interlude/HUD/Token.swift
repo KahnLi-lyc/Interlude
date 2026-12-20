@@ -8,6 +8,7 @@ public extension Interlude {
     /// thread, a completion handler or `deinit`. Tokens created before ``Interlude/dismissAll()``
     /// become inert and silently ignore later calls.
     final class Token: Sendable {
+
         // MARK: - Public Properties
 
         /// Stable identifier of the underlying HUD entry.

@@ -13,5 +13,7 @@
 --self remove
 --importgrouping testable-bottom
 --header strip
---disable redundantReturn,wrapMultilineStatementBraces,blankLinesAtStartOfScope,redundantSelf
+# Keep actor annotations, environment definitions, control flow, SwiftUI grouping
+# and XCTest failure behavior compatible with the previous format configuration.
+--disable redundantReturn,wrapMultilineStatementBraces,blankLinesAtStartOfScope,redundantSelf,extensionAttributes,repeatedGuard,nestedIf,redundantSwiftUIGroup,environmentEntry,noForceTryInTests,noForceUnwrapInTests
 --exclude .build,Example/InterludeExample.xcodeproj

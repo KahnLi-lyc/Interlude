@@ -2,6 +2,7 @@ import UIKit
 
 /// 根据动画类型、位置与最终布局计算 Toast 的出入场 transform。
 struct ToastTransition: Equatable {
+
     // MARK: - Types
 
     private enum Constants {

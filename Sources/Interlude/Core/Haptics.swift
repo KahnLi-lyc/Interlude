@@ -9,6 +9,7 @@ protocol HapticsPlayer: AnyObject {
 /// 使用 `UINotificationFeedbackGenerator` 的默认实现。
 @MainActor
 final class SystemHapticsPlayer: HapticsPlayer {
+
     // MARK: - Private Properties
 
     private lazy var generator = UINotificationFeedbackGenerator()

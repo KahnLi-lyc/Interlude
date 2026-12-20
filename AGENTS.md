@@ -110,7 +110,7 @@
 ## 8. 提交与工具
 
 1. Conventional Commits：`feat:` / `fix:` / `docs:` / `test:` / `refactor:` / `chore:`，一个阶段一个可独立回滚的提交。
-2. 提交前本地通过：`swift build`、`xcodebuild test`（Simulator）、`swiftformat --lint .`、`swiftlint`。
+2. 提交前本地通过：`swift build`、`xcodebuild test`（Simulator）、`scripts/swiftformat.sh`（固定 SwiftFormat 0.64.8）、`swiftlint`。
 3. 不提交 `.DS_Store`、`xcuserdata`、`.build`、`DerivedData`。
 4. 新增公开 API 必须同步更新：`DESIGN.md` 对应章节、README 用法、CHANGELOG `Unreleased`。
 5. 新增语言必须补齐全部 `Localizable.strings` 键，并让 `test_localization_allLprojKeysMatch` 通过。

@@ -3,6 +3,7 @@ import UIKit
 /// 水平进度条：圆角轨道 + 填充，右侧显示本地化整数百分比。
 @MainActor
 final class BarProgressView: UIView {
+
     // MARK: - Types
 
     private enum Constants {

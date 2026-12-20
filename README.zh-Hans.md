@@ -222,7 +222,7 @@ Interlude.loading("支付中", theme: .light)
 
 ## 参与贡献
 
-编码规范见 [AGENTS.md](AGENTS.md)，设计说明见 [DESIGN.md](DESIGN.md)。提 PR 前请运行 `swiftformat .`、`swiftlint --strict` 与测试。
+编码规范见 [AGENTS.md](AGENTS.md)，设计说明见 [DESIGN.md](DESIGN.md)。提 PR 前请运行 `scripts/swiftformat.sh`、`swiftlint --strict` 与测试。脚本与 CI 使用经过校验的 SwiftFormat 0.64.8 macOS 发布包，使用 `scripts/swiftformat.sh --format` 应用格式修改。
 
 ## 许可证
 

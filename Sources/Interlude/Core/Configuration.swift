@@ -15,6 +15,7 @@ public extension Interlude {
 
     /// Global behaviour and timing configuration. Mutate through ``Interlude/configure(_:)``.
     struct Configuration: Sendable {
+
         // MARK: - Public Properties
 
         /// Provides the window for global presentations. Required before any global HUD or toast can appear.
@@ -54,6 +55,7 @@ public extension Interlude {
 
     /// Default values applied to toasts that do not specify their own.
     struct ToastDefaults: Sendable {
+
         // MARK: - Public Properties
 
         /// Where toasts appear when the call site does not specify a position.
@@ -82,6 +84,7 @@ public extension Interlude {
     /// Optional overrides for the strings Interlude ships in nine languages.
     /// A `nil` field falls back to the bundled localization.
     struct Strings: Sendable {
+
         // MARK: - Public Properties
 
         /// Accessibility label for loading HUDs without text.

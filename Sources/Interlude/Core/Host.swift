@@ -47,6 +47,7 @@ enum HostKey: Hashable, Sendable {
 /// HUD 与 Toast 各占一个关联对象槽位，互不覆盖。
 @MainActor
 enum HostLifetime {
+
     // MARK: - Types
 
     enum Slot {
@@ -91,6 +92,7 @@ enum HostLifetime {
 
 /// 只保存不可变身份值的释放观察器；宿主释放时通过 `deinit` 切回 MainActor。
 private final class HostLifetimeObserver: Sendable {
+
     // MARK: - Private Properties
 
     private let hostIdentifier: ObjectIdentifier

@@ -5,6 +5,7 @@ import XCTest
 /// Toast 展示、策略、句柄、完成回调、局部宿主与层级。
 @MainActor
 final class ToastTests: InterludeTestCase {
+
     // MARK: - Helpers
 
     private var visibleGlobalToasts: [ToastView] {

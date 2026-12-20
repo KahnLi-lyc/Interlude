@@ -10,15 +10,18 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SWIFTFORMAT_VERSION: 0.58.7
   SWIFTLINT_VERSION: 0.63.2
 
 jobs:
   test:
     name: Build & Test (iOS Simulator)
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+
+      # UIGlassEffect needs the iOS 26 SDK; macos-15 defaults to Xcode 16.4.
+      - name: Select Xcode with iOS 26 SDK
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
 
       - name: Show toolchain
         run: |
@@ -76,17 +79,14 @@ jobs:
       - name: Install pinned tools
         run: |
           mkdir -p "$HOME/tools" && cd "$HOME/tools"
-          curl -sSL -o swiftformat.zip \
-            "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat.zip"
-          unzip -q -o swiftformat.zip
           curl -sSL -o swiftlint.zip \
             "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/portable_swiftlint.zip"
           unzip -q -o swiftlint.zip
-          chmod +x swiftformat swiftlint
+          chmod +x swiftlint
           echo "$HOME/tools" >> "$GITHUB_PATH"
 
       - name: SwiftFormat (lint)
-        run: swiftformat --version && swiftformat --lint .
+        run: scripts/swiftformat.sh
 
       - name: SwiftLint
         run: swiftlint version && swiftlint --strict

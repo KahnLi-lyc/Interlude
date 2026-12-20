@@ -5,6 +5,7 @@ import XCTest
 /// 超时、取消、回调、Progress 绑定、局部宿主与主题。
 @MainActor
 final class HUDFeatureTests: InterludeTestCase {
+
     // MARK: - Timeout
 
     func testTimeoutShowsErrorByDefault() async {

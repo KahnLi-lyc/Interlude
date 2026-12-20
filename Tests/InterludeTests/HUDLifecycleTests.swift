@@ -5,6 +5,7 @@ import XCTest
 /// grace / 最短可见 / 多 Token / 结果 / dismissAll 等核心生命周期。
 @MainActor
 final class HUDLifecycleTests: InterludeTestCase {
+
     // MARK: - Grace
 
     func testLoadingIsPendingDuringGraceAndBlocksTouches() async {

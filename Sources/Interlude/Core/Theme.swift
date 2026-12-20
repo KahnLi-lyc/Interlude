@@ -21,6 +21,7 @@ public extension Interlude {
 
     /// Every visual parameter used by HUDs and toasts. Assign to ``Interlude/theme`` or pass per call.
     struct Theme: Sendable {
+
         // MARK: - Types
 
         /// Liquid Glass style available on iOS 26 and later.

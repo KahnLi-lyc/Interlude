@@ -5,6 +5,7 @@ import UIKit
 /// 所有公开静态入口都转发到 `Runtime.shared`，测试通过 `resetForTesting` 替换时钟并清空状态。
 @MainActor
 final class Runtime {
+
     // MARK: - Public Properties
 
     static let shared = Runtime()

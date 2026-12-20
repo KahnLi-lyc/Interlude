@@ -53,6 +53,7 @@ struct HUDSnapshot {
 /// HUD 状态机：登记 Token、决定同宿主的显示优先级、驱动 grace / 最短可见 / 结果 / 超时计时。
 @MainActor
 final class HUDCoordinator {
+
     // MARK: - Types
 
     struct ShowRequest {

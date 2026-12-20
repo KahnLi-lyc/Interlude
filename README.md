@@ -233,7 +233,7 @@ Build and run the [MCP-enabled Lookin branch](https://github.com/FeliksLv01/Look
 
 ## Contributing
 
-See [AGENTS.md](AGENTS.md) for the coding conventions and [DESIGN.md](DESIGN.md) for the design specification. Run `swiftformat .`, `swiftlint --strict` and the test suite before opening a pull request.
+See [AGENTS.md](AGENTS.md) for the coding conventions and [DESIGN.md](DESIGN.md) for the design specification. Run `scripts/swiftformat.sh`, `swiftlint --strict` and the test suite before opening a pull request. The script uses the verified macOS release of SwiftFormat 0.64.8, shared with CI. Run `scripts/swiftformat.sh --format` to apply formatting.
 
 ## License
 

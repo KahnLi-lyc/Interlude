@@ -3,6 +3,7 @@ import UIKit
 /// 圆环进度：轨道 + `strokeEnd` 前景，中心显示本地化整数百分比。
 @MainActor
 final class RingProgressView: UIView {
+
     // MARK: - Types
 
     private enum Constants {

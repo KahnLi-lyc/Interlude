@@ -11,6 +11,7 @@ import UIKit
 /// token.finish(.success("Saved"))
 /// ```
 public enum Interlude {
+
     // MARK: - Configuration
 
     /// The active configuration. Read-only; mutate through ``configure(_:)``.

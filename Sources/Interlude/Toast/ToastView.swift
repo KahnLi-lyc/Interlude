@@ -3,6 +3,7 @@ import UIKit
 /// 单条 Toast 的视图：图标 + 标题 / 正文 + 可选按钮，或调用方的自定义视图。
 @MainActor
 final class ToastView: UIView {
+
     // MARK: - Public Properties
 
     let toast: Interlude.Toast

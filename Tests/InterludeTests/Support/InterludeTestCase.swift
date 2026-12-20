@@ -15,6 +15,7 @@ final class RecordingHaptics: HapticsPlayer {
 /// 所有用例的基类：注入虚拟时钟、独立窗口，并在结束时重置运行时。
 @MainActor
 class InterludeTestCase: XCTestCase {
+
     // MARK: - Public Properties
 
     var clock: ManualClock!
@@ -27,8 +28,8 @@ class InterludeTestCase: XCTestCase {
 
     // MARK: - Lifecycle
 
-    // 不调用 `super.setUp()`：XCTestCase 的异步版本默认为空实现，而 Swift 6.1 会把该调用
-    // 判定为跨隔离发送非 Sendable 的 XCTestCase（6.2 已修复）。
+    /// 不调用 `super.setUp()`：XCTestCase 的异步版本默认为空实现，而 Swift 6.1 会把该调用
+    /// 判定为跨隔离发送非 Sendable 的 XCTestCase（6.2 已修复）。
     override func setUp() async throws {
         UIView.setAnimationsEnabled(false)
         clock = ManualClock()

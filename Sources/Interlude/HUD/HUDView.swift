@@ -5,6 +5,7 @@ import UIKit
 /// 视图不持有业务状态，所有内容来自 `HUDSnapshot`；`RenderedMode` 等只读属性供 Coordinator 与测试观察。
 @MainActor
 final class HUDView: UIView {
+
     // MARK: - Types
 
     /// 当前实际渲染的模式。
@@ -127,7 +128,6 @@ final class HUDView: UIView {
     }()
 
     private lazy var ringView = RingProgressView()
-
     private lazy var barView = BarProgressView()
 
     private lazy var resultImageView: UIImageView = {
@@ -234,14 +234,12 @@ final class HUDView: UIView {
         cancelVisualAnimations()
         applyTheme(theme)
         resetIndicators()
-
         renderedMode = .pending
         renderedText = nil
         renderedDetail = nil
         renderedProgress = nil
         displayedPercentage = nil
         resultImage = nil
-
         isUserInteractionEnabled = interaction.blocksTouches
         clearAccessibility()
         backgroundColor = .clear
@@ -253,7 +251,6 @@ final class HUDView: UIView {
         let previousMode = renderedMode
         let previousText = renderedText
         let shouldReveal = previousMode == .pending || previousMode == .hidden
-
         cancelVisualAnimations()
         applyTheme(snapshot.theme)
 
@@ -263,12 +260,10 @@ final class HUDView: UIView {
             false
         }
         resetIndicators(resetProgress: !keepsProgress)
-
         applyVisibleInteraction(snapshot.interaction)
         updateText(snapshot.text)
         updateDetail(snapshot.detail)
         updateCancelButton(title: snapshot.cancelTitle)
-
         switch snapshot.mode {
         case .loading:
             renderLoading(text: snapshot.text, previousMode: previousMode, previousText: previousText)
@@ -342,7 +337,6 @@ final class HUDView: UIView {
         backgroundColor = .clear
         isAccessibilityElement = false
         accessibilityElementsHidden = true
-
         addSubview(panel)
         panel.contentView.addSubview(contentStack)
         contentStack.addArrangedSubview(indicatorContainer)
@@ -365,7 +359,6 @@ final class HUDView: UIView {
         panel.translatesAutoresizingMaskIntoConstraints = false
         contentStack.translatesAutoresizingMaskIntoConstraints = false
         indicatorContainer.translatesAutoresizingMaskIntoConstraints = false
-
         let centerX = panel.centerXAnchor.constraint(equalTo: centerXAnchor)
         let centerY = panel.centerYAnchor.constraint(equalTo: centerYAnchor)
         let maxWidth = panel.widthAnchor.constraint(lessThanOrEqualToConstant: theme.maximumWidth)
@@ -395,7 +388,6 @@ final class HUDView: UIView {
         stackBottomMinimumConstraint = stackBottomMinimum
         stackLeadingConstraint = stackLeading
         stackTrailingConstraint = stackTrailing
-
         let indicatorWidth = indicatorContainer.widthAnchor.constraint(equalToConstant: theme.indicatorSize)
         indicatorWidth.priority = .defaultHigh
         let indicatorHeight = indicatorContainer.heightAnchor.constraint(equalToConstant: theme.indicatorSize)
@@ -485,7 +477,6 @@ final class HUDView: UIView {
         contentStack.spacing = theme.spacing
         indicatorWidthConstraint?.constant = theme.indicatorSize
         indicatorHeightConstraint?.constant = theme.indicatorSize
-
         activityIndicator.color = theme.indicatorColor
         applySpinnerScale()
         resultImageView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(
@@ -636,7 +627,6 @@ final class HUDView: UIView {
         resultImageView.isHidden = false
         renderedProgress = nil
         displayedPercentage = nil
-
         let label: String
         switch result {
         case let .success(text):
@@ -674,7 +664,6 @@ final class HUDView: UIView {
         NSLayoutConstraint.deactivate(customSizeConstraints)
         customContainer.addSubview(view)
         view.translatesAutoresizingMaskIntoConstraints = false
-
         let intrinsic = view.intrinsicContentSize
         let width = intrinsic.width > 0 ? intrinsic.width : theme.indicatorSize
         let height = intrinsic.height > 0 ? intrinsic.height : theme.indicatorSize
